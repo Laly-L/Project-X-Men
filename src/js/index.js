@@ -1,59 +1,34 @@
 const personagens = document.querySelectorAll('.personagem');
 
-// verifica se existem personagens antes de rodar
-if (personagens.length > 0) {
+console.log("JS funcionando");
+personagens.forEach((personagem) => {
+    personagem.addEventListener('mouseenter', () => {
+        console.log(personagem.dataset.description);
 
-    personagens.forEach((personagem) => {
-        personagem.addEventListener('mouseenter', () => {
-
-            if (window.innerWidth < 450) {
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            }
-
-            removerSelecaoDoPersonagem();
-
-            personagem.classList.add('selecionado');
-
-            alterarImagemPersonagemSelecionado(personagem);
-            alterarNomePersonagemSelecionado(personagem);
-            alterarDescricaoPersonagem(personagem);
-        });
-    });
-
-}
-
-function alterarDescricaoPersonagem(personagem) {
-    const descricaoPersonagem = document.getElementById('descricao-personagem');
-
-    if (descricaoPersonagem) {
-        descricaoPersonagem.innerText = personagem.getAttribute('data-description') || '';
-    }
-}
-
-function alterarNomePersonagemSelecionado(personagem) {
-    const nomePersonagem = document.getElementById('nome-personagem');
-
-    if (nomePersonagem) {
-        nomePersonagem.innerText = personagem.getAttribute('data-name') || '';
-    }
-}
-
-function alterarImagemPersonagemSelecionado(personagem) {
-    const imagemPersonagemGrande = document.querySelector('.personagem-grande');
-
-    if (imagemPersonagemGrande) {
-        const idPersonagem = personagem.id;
-
-        if (idPersonagem) {
-            imagemPersonagemGrande.src = `./src/imagens/card-${idPersonagem}.png`;
+        // troca descrição
+        const descricao = document.getElementById('descricao-personagem');
+        if (descricao) {
+            descricao.innerText = personagem.dataset.description;
         }
-    }
-}
 
-function removerSelecaoDoPersonagem() {
-    const personagemSelecionado = document.querySelector('.selecionado');
+        // troca nome
+        const nome = document.getElementById('nome-personagem');
+        if (nome) {
+            nome.innerText = personagem.dataset.name;
+        }
 
-    if (personagemSelecionado) {
-        personagemSelecionado.classList.remove('selecionado');
-    }
-}
+        // troca imagem
+        const imagem = document.querySelector('.personagem-grande');
+        if (imagem) {
+            imagem.src = `./src/imagens/card-${personagem.id}.png`;
+        }
+
+        // troca seleção visual
+        const selecionado = document.querySelector('.selecionado');
+        if (selecionado) {
+            selecionado.classList.remove('selecionado');
+        }
+
+        personagem.classList.add('selecionado');
+    });
+});

@@ -6,7 +6,7 @@ personagens.forEach((personagem) => {
         console.log(personagem.dataset.description);
 
         // troca descrição
-        const descricao = document.getElementById('descricao-personagem');
+        const descricao = document.querySelector('.descricao-personagem');
         if (descricao) {
             descricao.innerText = personagem.dataset.description;
         }
